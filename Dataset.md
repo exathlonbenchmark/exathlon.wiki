@@ -7,7 +7,7 @@ To emulate a more realistic setting regarding resource competition, recorded and
 
 The following figure shows an illustration of our setup, with the SQL-like equivalent of Application #5 as an example:
 
-![Setup Illustration with Application #5 as Example](https://github.com/exathlonbenchmark/exathlon/img/run-configuration.png)
+![Setup Illustration with Application #5 as Example](https://raw.githubusercontent.com/exathlonbenchmark/exathlon/master/img/run-configuration.png)
 
 We define a _trace_ as the recording of a Spark streaming application run (2,283 features coming from Spark through its [Spark Monitoring and Instrumentation Interface](https://spark.apache.org/docs/latest/monitoring.html#metrics) and the [Operating System monitoring](http://nmon.sourceforge.net/) of each of the 4 cluster nodes), every second.
 
