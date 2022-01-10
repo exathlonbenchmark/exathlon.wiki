@@ -1,7 +1,15 @@
-Anomaly Detection Pipeline
+Explainable Anomaly Detection Pipeline
 ==============================
 
-The anomaly detection pipeline of Exathlon is separated into multiple *packages*. Each package gathers *modules* that either relate to a common functionality or a main *pipeline step*. When relevant, we separate implementations that make sense for most input time series datasets from the ones that are more dataset-specific.
+The explainable anomaly detection pipeline of Exathlon is separated into multiple *packages*. Each package gathers *modules* that either relate to a common functionality or a main *pipeline step*. When relevant, we separate implementations that make sense for most input time series datasets from the ones that are more dataset-specific.
+
+The pipeline can be run (or considered) in three different ways:
+
+- **Explanation discovery (ED) only** - Model-free explanation of ground-truth labels.
+- **Anomaly Detection (AD) only** - Anomaly detection without explanation.
+- **Anomaly Detection + Explanation Discovery** - Anomaly detection followed by explanation discovery, enabling the explanation of the AD pipeline's predictions and/or prediction function. 
+
+All these scenarios share the *data partitioning* and *data transformation* steps of the pipeline. 
 
 We briefly introduce each package below, but please feel free to refer to the code's documentation for more details. 
 
@@ -14,11 +22,13 @@ We briefly introduce each package below, but please feel free to refer to the co
 - `utils.common` - Utility elements that are shared among all datasets supported by the pipeline.
 - `utils.spark` - Spark-specific utility elements and metadata.
 
-### `metrics` - AD Evaluation Package
+### `metrics` - Evaluation Package
 
-**Anomaly detection evaluation package**.
+**Anomaly detection and explanation discovery evaluation package**.
 
-Gathers functions for evaluating outlier scores and binary predictions, as well as defining Precision and Recall for anomaly detection.
+Gathers functions for evaluating anomaly detection and explanation discovery methods. AD methods can be evaluated in terms of the outlier scores or binary predictions they produce. 
+
+Also defines the AD and ED metrics of the benchmark. 
 
 ### `visualization` - Visualization Helper Package
 
@@ -53,7 +63,7 @@ The main goal of this step is to constitute the final features that will be used
 
 The `features.spark_alteration` module implements Spark-specific feature *alteration* functions (*i.e.* feature addition, deletion or transformation).
 
-The output of this step is the transformed periods and labels, saved as `numpy` arrays under `OUTPUTS_ROOT/data/processed`. Any parametric model used for data transformation will be saved under `OUTPUTS_ROOT/models` (*e.g.* PCA model, scaling model, etc.). 
+The output of this step is the transformed periods and labels, saved as `numpy` arrays under `OUTPUTS_ROOT/data/processed`. Any parametric model used for data transformation will be saved under `OUTPUTS_ROOT/models` (*e.g.*, PCA model, scaling model, etc.). 
 
 To run this pipeline step, call its main script from the `src` directory: 
 
@@ -109,9 +119,25 @@ To run this pipeline step, call its main script from the `src` directory:
 (exathlon) python detection/train_detector.py [args]
 ```
 
-## Running a Full Anomaly Detection Pipeline
+### `explanation` - Explanation Discovery Package
 
-To run a full anomaly detection pipeline with a specific set of arguments, call the following script from the `src` directory: 
+**Pipeline step #3 or #6 - Deriving explanations for the anomaly ranges.**
+
+"Explanations" can either be derived for ground-truth labels or predictions produced by the AD pipeline.
+
+For now, supported explanation discovery methods include "model-free" methods, trying to explain differences between sets of normal and anomalous records, independently from an AD model, and "model-dependent" methods, trying to explain specific predictions of an outlier score assignment function. 
+
+The output of this step is the evaluation of the explanations produced by the ED method, saved under `OUTPUTS_ROOT/models`.
+
+To run this pipeline step, call its main script from the `src` directory: 
+
+```bash
+(exathlon) python explanation/train_explainer.py [args]
+```
+
+## Running a Full Pipeline
+
+To run a full pipeline with a specific set of arguments, call the following script from the `src` directory: 
 
 ```bash
 (exathlon) python run_pipeline.py [args]
