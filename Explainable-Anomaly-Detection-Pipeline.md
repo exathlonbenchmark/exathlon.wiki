@@ -144,3 +144,15 @@ To run a full pipeline with a specific set of arguments, call the following scri
 ```
 
 This will sequentially call each main script of the pipeline with its relevant command-line arguments.
+
+## Reporting and Comparing Pipeline Results
+
+To report and compare the results produced by different pipeline runs, call the following script from the `src` directory: 
+
+```bash
+(exathlon) python reporting/report_results.py [reporting_args]
+```
+
+The compared methods will be those specified in `reporting/methods.py`. 
+
+Reports are saved under `OUTPUTS_ROOT/reports`.
